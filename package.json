@@ -20,30 +20,30 @@
 		"test:smoke": "svelte-kit sync && playwright test"
 	},
 	"dependencies": {
-		"@zag-js/menu": "^1.49.0",
-		"@zag-js/svelte": "^1.49.0",
-		"@zag-js/tree-view": "^1.49.0",
+		"@zag-js/menu": "^1.49.1",
+		"@zag-js/svelte": "^1.49.1",
+		"@zag-js/tree-view": "^1.49.1",
 		"monaco-editor": "^0.58.0"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.4.1",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.11",
 		"@vitest/coverage-v8": "^5.1.2",
-		"oxfmt": "^0.81.0",
-		"oxlint": "^1.96.0",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"svelte": "^5.60.0",
+		"svelte": "^5.60.2",
 		"svelte-check": "^4.7.9",
 		"tailwindcss": "^4.3.5",
 		"typescript": "~6.0.3",
-		"vite": "^8.4.1",
+		"vite": "^8.4.2",
 		"vitest": "^5.1.2",
-		"wrangler": "^4.170.0"
+		"wrangler": "^4.172.1"
 	},
-	"packageManager": "pnpm@12.26.0"
+	"packageManager": "pnpm@12.29.0"
 }
