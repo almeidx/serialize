@@ -1,5 +1,8 @@
 <script lang="ts">
-	import type { JsonValue } from '#lib/converter/types.js';
+	import { mergeProps, normalizeProps, useMachine } from "@zag-js/svelte";
+	import * as tree from "@zag-js/tree-view";
+	import { tick } from "svelte";
+	import type { JsonValue } from "#lib/converter/types.js";
 	import {
 		buildTree,
 		convert,
@@ -10,26 +13,23 @@
 		type EditableKind,
 		type Kind,
 		type TreeNode,
-	} from '#lib/tree/nodes.js';
-	import type { TreeOperation } from '#lib/tree/operations.js';
-	import { mergeProps, normalizeProps, useMachine } from '@zag-js/svelte';
-	import * as tree from '@zag-js/tree-view';
-	import { tick } from 'svelte';
+	} from "#lib/tree/nodes.js";
+	import type { TreeOperation } from "#lib/tree/operations.js";
 
 	let { data, onedit }: { data: JsonValue; onedit: (op: TreeOperation) => void } = $props();
 
 	const INDENT_PX = 16;
 	const VALUE_CLASS: Record<Kind, string> = {
-		string: 'text-string',
-		number: 'text-number',
-		boolean: 'text-keyword',
-		null: 'text-keyword italic',
-		array: 'text-muted',
-		object: 'text-muted',
-		binary: 'text-type italic',
-		reference: 'text-type italic',
-		custom_object: 'text-type italic',
-		enum: 'text-type italic',
+		string: "text-string",
+		number: "text-number",
+		boolean: "text-keyword",
+		null: "text-keyword italic",
+		array: "text-muted",
+		object: "text-muted",
+		binary: "text-type italic",
+		reference: "text-type italic",
+		custom_object: "text-type italic",
+		enum: "text-type italic",
 	};
 
 	const id = $props.id();
@@ -46,7 +46,7 @@
 	const service = useMachine(tree.machine, () => ({
 		id,
 		collection,
-		selectionMode: 'single' as const,
+		selectionMode: "single" as const,
 		expandOnClick: true,
 		// svelte-ignore state_referenced_locally
 		defaultExpandedValue: defaultExpanded(root),
@@ -57,7 +57,7 @@
 	let adding = $state<{ node: TreeNode; key: string } | null>(null);
 
 	function keyLabel(node: TreeNode): string {
-		return node.key === null ? 'root' : String(node.key);
+		return node.key === null ? "root" : String(node.key);
 	}
 
 	async function refocus(node: TreeNode) {
@@ -74,7 +74,7 @@
 		const { node, text } = editing;
 		editing = null;
 		const value = parseEdit(node, text);
-		if (value !== undefined) onedit({ type: 'set', path: node.path, value });
+		if (value !== undefined) onedit({ type: "set", path: node.path, value });
 		void refocus(node);
 	}
 
@@ -87,21 +87,21 @@
 
 	function startAdd(node: TreeNode) {
 		if (node.children.length > 0) api.expand([node.id]);
-		adding = { node, key: node.addKey ?? '' };
+		adding = { node, key: node.addKey ?? "" };
 	}
 
 	function commitAdd() {
 		if (!adding) return;
 		const { node, key } = adding;
 		adding = null;
-		if (key.trim()) onedit({ type: 'add', path: node.path, key: key.trim(), value: '' });
+		if (key.trim()) onedit({ type: "add", path: node.path, key: key.trim(), value: "" });
 	}
 
 	function onEditorKeydown(event: KeyboardEvent, commit: () => void, cancel: () => void) {
-		if (event.key === 'Enter') {
+		if (event.key === "Enter") {
 			event.preventDefault();
 			commit();
-		} else if (event.key === 'Escape') {
+		} else if (event.key === "Escape") {
 			event.preventDefault();
 			cancel();
 		}
@@ -130,23 +130,37 @@
 {/snippet}
 
 {#snippet row(node: TreeNode, props: tree.NodeProps, state: tree.NodeState)}
-	<div class="group flex items-center gap-1 rounded-md pr-1 hover:bg-raised" style:padding-left="{(props.indexPath.length - 1) * INDENT_PX}px">
+	<div
+		class="group flex items-center gap-1 rounded-md pr-1 hover:bg-raised"
+		style:padding-left="{(props.indexPath.length - 1) * INDENT_PX}px"
+	>
 		<div
 			class="flex min-w-0 flex-1 items-center gap-1 rounded-md py-0.5"
-			{...state.isBranch
-				? api.getBranchControlProps(props)
-				: mergeProps(api.getItemProps(props), {
-						onclick: () => startEdit(node),
-						onkeydown: (event: KeyboardEvent) => {
-							if (event.key !== 'Enter' || event.target !== event.currentTarget || node.editText === undefined) return;
-							event.preventDefault();
-							startEdit(node);
-						},
-					})}
+			{...
+				state.isBranch
+					? api.getBranchControlProps(props)
+					: mergeProps(api.getItemProps(props), {
+							onclick: () => startEdit(node),
+							onkeydown: (event: KeyboardEvent) => {
+								if (event.key !== "Enter" || event.target !== event.currentTarget || node.editText === undefined)
+									return;
+								event.preventDefault();
+								startEdit(node);
+							},
+						})
+			}
 		>
 			{#if state.isBranch}
-				<svg class="size-4 shrink-0 text-faint transition-transform" class:rotate-90={state.expanded} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-					<path d="M7.2 14.8a.75.75 0 0 1 0-1.1L11.2 10 7.2 6.3a.75.75 0 1 1 1-1.1l4.5 4.3a.75.75 0 0 1 0 1l-4.5 4.3a.75.75 0 0 1-1 0z" />
+				<svg
+					class="size-4 shrink-0 text-faint transition-transform"
+					class:rotate-90={state.expanded}
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					<path
+						d="M7.2 14.8a.75.75 0 0 1 0-1.1L11.2 10 7.2 6.3a.75.75 0 1 1 1-1.1l4.5 4.3a.75.75 0 0 1 0 1l-4.5 4.3a.75.75 0 0 1-1 0z"
+					/>
 				</svg>
 			{:else}
 				<span class="w-4 shrink-0"></span>
@@ -177,7 +191,9 @@
 				class="h-5 rounded border border-border bg-bg px-0.5 font-sans text-xs text-muted"
 				aria-label="Type of {keyLabel(node)}"
 				value={node.kind}
-				onchange={(event) => onedit({ type: 'set', path: node.path, value: convert(node, event.currentTarget.value as EditableKind) })}
+				onchange={(event) =>
+					onedit({ type: "set", path: node.path, value: convert(node, event.currentTarget.value as EditableKind) })
+				}
 			>
 				{#if !isEditableKind(node.kind)}
 					<option value={node.kind} disabled>{node.kind}</option>
@@ -187,13 +203,47 @@
 				{/each}
 			</select>
 			{#if node.addKey !== undefined}
-				<button type="button" class="grid size-5 place-items-center rounded text-muted hover:bg-bg hover:text-success" aria-label="Add item to {keyLabel(node)}" title="Add item" onclick={() => startAdd(node)}>
-					<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+				<button
+					type="button"
+					class="grid size-5 place-items-center rounded text-muted hover:bg-bg hover:text-success"
+					aria-label="Add item to {keyLabel(node)}"
+					title="Add item"
+					onclick={() => startAdd(node)}
+				>
+					<svg
+						width="12"
+						height="12"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="M12 5v14M5 12h14" />
+					</svg>
 				</button>
 			{/if}
 			{#if node.path.length > 0}
-				<button type="button" class="grid size-5 place-items-center rounded text-muted hover:bg-bg hover:text-error" aria-label="Delete {keyLabel(node)}" title="Delete" onclick={() => onedit({ type: 'delete', path: node.path })}>
-					<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+				<button
+					type="button"
+					class="grid size-5 place-items-center rounded text-muted hover:bg-bg hover:text-error"
+					aria-label="Delete {keyLabel(node)}"
+					title="Delete"
+					onclick={() => onedit({ type: "delete", path: node.path })}
+				>
+					<svg
+						width="12"
+						height="12"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="M6 6l12 12M18 6L6 18" />
+					</svg>
 				</button>
 			{/if}
 		</span>
@@ -207,7 +257,7 @@
 			<input
 				class="w-28 rounded border border-accent bg-bg px-1 font-mono text-sm outline-none"
 				aria-label="New {node.kind === 'array' ? 'index' : 'key'} in {keyLabel(node)}"
-				placeholder={node.kind === 'array' ? 'index' : 'key'}
+				placeholder={node.kind === "array" ? "index" : "key"}
 				autofocus
 				bind:value={adding.key}
 				onblur={() => (adding = null)}
