@@ -38,7 +38,7 @@ test("the example parses into the tree and converts between input formats", asyn
 
 	const tree = page.getByRole("tree", { name: "Parsed data" });
 	await expect(tree.getByRole("treeitem", { name: /"Alice"/ })).toBeVisible();
-	await expect(page.getByText(/\d+ nodes · depth \d+/)).toBeVisible();
+	await expect(page.getByText(/\d+ nodes · depth\s+\d+/)).toBeVisible();
 
 	await page.getByRole("radiogroup", { name: "Input format" }).getByRole("radio", { name: "JSON" }).click();
 	await expect(inputText(page)).toContainText('"__php_class__": "User"');
@@ -183,7 +183,7 @@ test.describe("mobile", () => {
 	test("panes stack and the stats summary stays visible", async ({ page }) => {
 		await page.goto("/");
 		await page.getByRole("button", { name: "Load an example" }).click();
-		await expect(page.getByText(/\d+ nodes · depth \d+/)).toBeVisible();
+		await expect(page.getByText(/\d+ nodes · depth\s+\d+/)).toBeVisible();
 		await expect(page.getByRole("separator", { name: "Resize panels" })).toBeHidden();
 		const output = await page.getByRole("region", { name: "Output" }).boundingBox();
 		expect(output!.x + output!.width).toBeLessThanOrEqual(375);
