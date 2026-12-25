@@ -1,19 +1,19 @@
 <script lang="ts">
-	import type { JsonValue } from '#lib/converter/types.js';
-	import * as menu from '@zag-js/menu';
-	import { normalizeProps, useMachine } from '@zag-js/svelte';
+	import * as menu from "@zag-js/menu";
+	import { normalizeProps, useMachine } from "@zag-js/svelte";
+	import type { JsonValue } from "#lib/converter/types.js";
 
 	let { data, serialized }: { data: JsonValue | undefined; serialized: string } = $props();
 
 	const STATUS_MS = 2000;
 
 	const formats = [
-		['json-pretty', 'JSON (pretty)', () => JSON.stringify(data, null, 2)],
-		['json-minified', 'JSON (minified)', () => JSON.stringify(data)],
-		['php', 'PHP serialized', () => serialized],
+		["json-pretty", "JSON (pretty)", () => JSON.stringify(data, null, 2)],
+		["json-minified", "JSON (minified)", () => JSON.stringify(data)],
+		["php", "PHP serialized", () => serialized],
 	] as const;
 
-	let status = $state<'copied' | 'failed' | null>(null);
+	let status = $state<"copied" | "failed" | null>(null);
 	let statusTimer: ReturnType<typeof setTimeout> | undefined;
 
 	async function copy(format: string) {
@@ -21,17 +21,17 @@
 		if (text === undefined) return;
 		try {
 			await navigator.clipboard.writeText(text);
-			status = 'copied';
+			status = "copied";
 		} catch {
-			status = 'failed';
+			status = "failed";
 		}
 		clearTimeout(statusTimer);
 		statusTimer = setTimeout(() => (status = null), STATUS_MS);
 	}
 
 	const service = useMachine(menu.machine, () => ({
-		id: 'copy-menu',
-		positioning: { placement: 'bottom-end' as const, gutter: 4 },
+		id: "copy-menu",
+		positioning: { placement: "bottom-end" as const, gutter: 4 },
 		onSelect: ({ value }) => void copy(value),
 	}));
 	const api = $derived(menu.connect(service, normalizeProps));
@@ -45,9 +45,9 @@
 	disabled={data === undefined}
 	{...api.getTriggerProps()}
 >
-	{#if status === 'copied'}
+	{#if status === "copied"}
 		<span class="text-success">Copied</span>
-	{:else if status === 'failed'}
+	{:else if status === "failed"}
 		<span class="text-error">Copy failed</span>
 	{:else}
 		Copy
@@ -58,9 +58,17 @@
 </button>
 
 <div class="z-50" {...api.getPositionerProps()}>
-	<div class="min-w-40 rounded-lg border border-border bg-bg p-1 shadow-xl shadow-black/20 outline-none" {...api.getContentProps()}>
+	<div
+		class="min-w-40 rounded-lg border border-border bg-bg p-1 shadow-xl shadow-black/20 outline-none"
+		{...api.getContentProps()}
+	>
 		{#each formats as [value, label] (value)}
-			<div class="cursor-default rounded-md px-2.5 py-1.5 text-sm data-highlighted:bg-raised" {...api.getItemProps({ value })}>{label}</div>
+			<div
+				class="cursor-default rounded-md px-2.5 py-1.5 text-sm data-highlighted:bg-raised"
+				{...api.getItemProps({ value })}
+			>
+				{label}
+			</div>
 		{/each}
 	</div>
 </div>

@@ -1,13 +1,16 @@
 <script lang="ts">
-	import { formatBytes } from '#lib/format.js';
-	import type { Stats } from '#lib/processor/stats.js';
+	import { formatBytes } from "#lib/format.js";
+	import type { Stats } from "#lib/processor/stats.js";
 
 	let { stats }: { stats: Stats } = $props();
 
 	const types = $derived(Object.entries(stats.types).sort(([, a], [, b]) => b - a));
 </script>
 
-<aside class="w-56 shrink-0 overflow-y-auto border-l border-border bg-surface p-4 text-sm max-md:hidden" aria-label="Statistics">
+<aside
+	class="w-56 shrink-0 overflow-y-auto border-l border-border bg-surface p-4 text-sm max-md:hidden"
+	aria-label="Statistics"
+>
 	<dl class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
 		<dt class="text-muted">Size</dt>
 		<dd class="font-mono tabular-nums">{formatBytes(stats.byteSize)}</dd>

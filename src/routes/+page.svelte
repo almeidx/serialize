@@ -1,13 +1,13 @@
 <script lang="ts">
-	import CopyMenu from '#lib/components/CopyMenu.svelte';
-	import Editor from '#lib/components/Editor.svelte';
-	import Segmented from '#lib/components/Segmented.svelte';
-	import SiteHeader from '#lib/components/SiteHeader.svelte';
-	import StatsPanel from '#lib/components/StatsPanel.svelte';
-	import TreeView from '#lib/components/TreeView.svelte';
-	import { formatBytes } from '#lib/format.js';
-	import { Session } from '#lib/processor/session.svelte.js';
-	import { settings } from '#lib/settings.svelte.js';
+	import CopyMenu from "#lib/components/CopyMenu.svelte";
+	import Editor from "#lib/components/Editor.svelte";
+	import Segmented from "#lib/components/Segmented.svelte";
+	import SiteHeader from "#lib/components/SiteHeader.svelte";
+	import StatsPanel from "#lib/components/StatsPanel.svelte";
+	import TreeView from "#lib/components/TreeView.svelte";
+	import { formatBytes } from "#lib/format.js";
+	import { Session } from "#lib/processor/session.svelte.js";
+	import { settings } from "#lib/settings.svelte.js";
 
 	const SPLIT_MIN = 20;
 	const SPLIT_MAX = 80;
@@ -17,7 +17,9 @@
 	let split = $state(50);
 	let panes: HTMLDivElement;
 
-	const outputJson = $derived(settings.view === 'json' && session.data !== undefined ? JSON.stringify(session.data, null, 2) : '');
+	const outputJson = $derived(
+		settings.view === "json" && session.data !== undefined ? JSON.stringify(session.data, null, 2) : "",
+	);
 
 	function resize(percent: number) {
 		split = Math.round(Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, percent)));
@@ -29,7 +31,12 @@
 	}
 
 	function resizeFromKey(event: KeyboardEvent) {
-		const next = { ArrowLeft: split - SPLIT_KEY_STEP, ArrowRight: split + SPLIT_KEY_STEP, Home: SPLIT_MIN, End: SPLIT_MAX }[event.key];
+		const next = {
+			ArrowLeft: split - SPLIT_KEY_STEP,
+			ArrowRight: split + SPLIT_KEY_STEP,
+			Home: SPLIT_MIN,
+			End: SPLIT_MAX,
+		}[event.key];
 		if (next === undefined) return;
 		event.preventDefault();
 		resize(next);
@@ -38,7 +45,10 @@
 
 <svelte:head>
 	<title>serialize · Edit PHP serialized data</title>
-	<meta name="description" content="Parse, edit and convert PHP serialized data and JSON. Everything runs in your browser." />
+	<meta
+		name="description"
+		content="Parse, edit and convert PHP serialized data and JSON. Everything runs in your browser."
+	/>
 </svelte:head>
 
 <div class="flex h-dvh flex-col">
@@ -47,16 +57,24 @@
 		<Segmented
 			label="Input format"
 			options={[
-				['php', 'PHP'],
-				['json', 'JSON'],
+				["php", "PHP"],
+				["json", "JSON"],
 			]}
 			value={session.mode}
 			onchange={(mode) => session.setMode(mode)}
 		/>
-		<button type="button" class="rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:bg-raised hover:text-fg" onclick={() => session.loadExample()}>
+		<button
+			type="button"
+			class="rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:bg-raised hover:text-fg"
+			onclick={() => session.loadExample()}
+		>
 			Example
 		</button>
-		<button type="button" class="rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:bg-raised hover:text-fg" onclick={() => session.clear()}>
+		<button
+			type="button"
+			class="rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:bg-raised hover:text-fg"
+			onclick={() => session.clear()}
+		>
 			Clear
 		</button>
 
@@ -74,16 +92,30 @@
 	</SiteHeader>
 
 	{#if session.error}
-		<p class="shrink-0 border-b border-error/30 bg-error/10 px-4 py-2 font-mono text-xs break-all text-error" role="alert">{session.error}</p>
+		<p
+			class="shrink-0 border-b border-error/30 bg-error/10 px-4 py-2 font-mono text-xs break-all text-error"
+			role="alert"
+		>
+			{session.error}
+		</p>
 	{/if}
 
 	<div bind:this={panes} class="flex min-h-0 flex-1 max-md:flex-col">
-		<section class="flex min-h-0 min-w-0 flex-col max-md:h-1/2 max-md:border-b max-md:border-border md:w-(--split)" style:--split="{split}%" aria-label="Input">
+		<section
+			class="flex min-h-0 min-w-0 flex-col max-md:h-1/2 max-md:border-b max-md:border-border md:w-(--split)"
+			style:--split="{split}%"
+			aria-label="Input"
+		>
 			<div class="flex h-9 shrink-0 items-center border-b border-border bg-surface px-3">
-				<h2 class="text-xs font-medium text-muted">{session.mode === 'php' ? 'PHP serialized' : 'JSON'}</h2>
+				<h2 class="text-xs font-medium text-muted">{session.mode === "php" ? "PHP serialized" : "JSON"}</h2>
 			</div>
 			<div class="min-h-0 flex-1">
-				<Editor value={session.input} language={session.mode === 'json' ? 'json' : 'plaintext'} label="Input" onchange={(text) => session.setInput(text)} />
+				<Editor
+					value={session.input}
+					language={session.mode === "json" ? "json" : "plaintext"}
+					label="Input"
+					onchange={(text) => session.setInput(text)}
+				/>
 			</div>
 		</section>
 
@@ -110,7 +142,8 @@
 				<h2 class="text-xs font-medium text-muted">Output</h2>
 				{#if session.stats}
 					<p class="truncate font-mono text-xs text-muted tabular-nums" aria-live="polite">
-						{formatBytes(session.stats.byteSize)} · {session.stats.nodeCount.toLocaleString()} nodes · depth {session.stats.maxDepth}
+						{formatBytes(session.stats.byteSize)} · {session.stats.nodeCount.toLocaleString()} nodes · depth
+						{session.stats.maxDepth}
 					</p>
 				{/if}
 				<div class="ml-auto flex items-center gap-1.5">
@@ -118,8 +151,8 @@
 					<Segmented
 						label="Output view"
 						options={[
-							['tree', 'Tree'],
-							['json', 'JSON'],
+							["tree", "Tree"],
+							["json", "JSON"],
 						]}
 						value={settings.view}
 						onchange={(view) => (settings.view = view)}
@@ -132,12 +165,16 @@
 					<div class="grid h-full place-items-center p-6 text-center">
 						<div>
 							<p class="text-muted">Paste PHP serialized data or JSON to get started.</p>
-							<button type="button" class="mt-4 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-raised" onclick={() => session.loadExample()}>
+							<button
+								type="button"
+								class="mt-4 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-raised"
+								onclick={() => session.loadExample()}
+							>
 								Load an example
 							</button>
 						</div>
 					</div>
-				{:else if settings.view === 'tree'}
+				{:else if settings.view === "tree"}
 					<div class="h-full overflow-auto p-3">
 						<TreeView data={session.data} onedit={(op) => session.edit(op)} />
 					</div>

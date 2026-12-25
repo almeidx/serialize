@@ -1,6 +1,6 @@
 <script lang="ts" module>
-	import { settings } from '#lib/settings.svelte.js';
-	import type * as Monaco from 'monaco-editor/editor';
+	import type * as Monaco from "monaco-editor/editor";
+	import { settings } from "#lib/settings.svelte.js";
 
 	type WorkerFactory = new () => Worker;
 
@@ -8,41 +8,41 @@
 	function applyTheme(monaco: typeof Monaco): void {
 		const css = getComputedStyle(document.documentElement);
 		// Monaco only accepts `#rrggbb`, while the CSS build may shorten hex colors; canvas serializes any opaque color that way.
-		const canvas = document.createElement('canvas').getContext('2d')!;
+		const canvas = document.createElement("canvas").getContext("2d")!;
 		const color = (name: string) => {
 			canvas.fillStyle = css.getPropertyValue(name).trim();
 			return canvas.fillStyle;
 		};
-		monaco.editor.defineTheme('serialize', {
-			base: settings.theme === 'light' ? 'vs' : 'vs-dark',
+		monaco.editor.defineTheme("serialize", {
+			base: settings.theme === "light" ? "vs" : "vs-dark",
 			inherit: true,
 			rules: [],
 			colors: {
-				'editor.background': color('--bg'),
-				'editorGutter.background': color('--bg'),
-				'editor.lineHighlightBackground': color('--surface'),
-				'editor.lineHighlightBorder': color('--surface'),
-				'editorLineNumber.foreground': color('--faint'),
+				"editor.background": color("--bg"),
+				"editorGutter.background": color("--bg"),
+				"editor.lineHighlightBackground": color("--surface"),
+				"editor.lineHighlightBorder": color("--surface"),
+				"editorLineNumber.foreground": color("--faint"),
 			},
 		});
-		monaco.editor.setTheme('serialize');
+		monaco.editor.setTheme("serialize");
 	}
 
 	let runtime: Promise<typeof Monaco> | null = null;
 
 	function loadMonaco(): Promise<typeof Monaco> {
 		runtime ??= Promise.all([
-			import('monaco-editor/features/register.all'),
-			import('monaco-editor/editor/editor.worker?worker'),
-			import('monaco-editor/languages/features/json/json.worker?worker'),
-			import('monaco-editor/languages/features/json/register'),
-			import('monaco-editor/editor'),
+			import("monaco-editor/features/register.all"),
+			import("monaco-editor/editor/editor.worker?worker"),
+			import("monaco-editor/languages/features/json/json.worker?worker"),
+			import("monaco-editor/languages/features/json/register"),
+			import("monaco-editor/editor"),
 		]).then(
 			([, editorWorker, jsonWorker, , monaco]) => {
 				const EditorWorker = editorWorker.default as WorkerFactory;
 				const JsonWorker = jsonWorker.default as WorkerFactory;
 				(globalThis as { MonacoEnvironment?: Monaco.Environment }).MonacoEnvironment = {
-					getWorker: (_id, label) => (label === 'json' ? new JsonWorker() : new EditorWorker()),
+					getWorker: (_id, label) => (label === "json" ? new JsonWorker() : new EditorWorker()),
 				};
 				applyTheme(monaco);
 				$effect.root(() => {
@@ -60,11 +60,11 @@
 </script>
 
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount } from "svelte";
 
 	interface Props {
 		value: string;
-		language: 'json' | 'plaintext';
+		language: "json" | "plaintext";
 		/** Accessible name of the editing area. */
 		label: string;
 		/** Debounced while typing, flushed on blur. */
@@ -99,7 +99,7 @@
 					value,
 					language,
 					ariaLabel: label,
-					theme: 'serialize',
+					theme: "serialize",
 					fontFamily: getComputedStyle(container!).fontFamily,
 					fontSize: 13,
 					minimap: { enabled: false },
@@ -108,7 +108,7 @@
 					hideCursorInOverviewRuler: true,
 					automaticLayout: true,
 					tabSize: 2,
-					wordWrap: 'on',
+					wordWrap: "on",
 					padding: { top: 8, bottom: 8 },
 				});
 				// Disposed together with the editor.
@@ -136,7 +136,7 @@
 		if (!editor || !model || timer !== undefined || model.getValue() === next) return;
 		applying = true;
 		try {
-			editor.executeEdits('external', [{ range: model.getFullModelRange(), text: next }]);
+			editor.executeEdits("external", [{ range: model.getFullModelRange(), text: next }]);
 		} finally {
 			applying = false;
 		}
@@ -149,7 +149,9 @@
 </script>
 
 {#if failed}
-	<div class="grid size-full place-items-center p-6 text-sm text-muted" role="alert">The editor failed to load. Reload the page to try again.</div>
+	<div class="grid size-full place-items-center p-6 text-sm text-muted" role="alert">
+		The editor failed to load. Reload the page to try again.
+	</div>
 {:else}
 	<div bind:this={container} class="size-full min-h-0 font-mono"></div>
 {/if}
