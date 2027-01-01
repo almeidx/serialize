@@ -21,7 +21,7 @@
 					: page.error?.message || "Something went wrong."}
 			</p>
 			<a
-				href="/"
+				href="/editor"
 				class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-bg hover:opacity-90"
 			>
 				Open the editor
