@@ -44,8 +44,10 @@ miss while changing the code.
 - `src/lib/tree/` — `shape.ts` (reading and editing one container),
   `operations.ts` (path-based edits) and `nodes.ts` (the tree's view model)
 - `src/lib/components/` — `Editor` wraps Monaco, `TreeView` wraps
-  `@zag-js/tree-view`
-- `src/routes/+page.svelte` — layout and wiring between the session and views
+  `@zag-js/tree-view`. `Landing`, the almeidx.dev look of the landing page, is
+  a copy shared with the diff and repl repos; keep it in sync
+- `src/routes/editor/+page.svelte` — layout and wiring between the session and
+  views; `src/routes/+page.svelte` is the landing page
 
 ## Validation
 
