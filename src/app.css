@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* The palette of almeidx.dev: neutrals tinted with navy, one crimson accent. The diff and repl repos have it too. */
 @theme {
 	--color-bg: var(--bg);
 	--color-surface: var(--surface);
@@ -19,43 +20,43 @@
 	--color-keyword: var(--keyword);
 	--color-type: var(--type);
 
-	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-	--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+	--font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
 }
 
 /* Keep --bg, --surface and --faint opaque: `Editor.svelte` passes them to Monaco, which rejects translucent colors. */
 :root {
 	color-scheme: light;
-	--bg: #ffffff;
-	--surface: #f5f5f5;
-	--raised: #ededed;
-	--border: #e5e5e5;
-	--fg: #0a0a0a;
-	--muted: #525252;
-	--faint: #a3a3a3;
-	--accent: #0077cc;
-	--success: #12805a;
-	--error: #d52c36;
-	--key: #7c3aed;
-	--string: #c2410c;
-	--number: #15803d;
+	--bg: hsl(240 25% 99%);
+	--surface: hsl(237 22% 95%);
+	--raised: hsl(237 22% 92%);
+	--border: hsl(237 16% 89%);
+	--fg: hsl(237 24% 11%);
+	--muted: hsl(237 8% 42%);
+	--faint: hsl(237 8% 60%);
+	--accent: hsl(342 68% 44%);
+	--success: #0b6e46;
+	--error: #b81d28;
+	--key: hsl(237 45% 52%);
+	--string: #b03d0c;
+	--number: #137336;
 	--keyword: #0369a1;
-	--type: #0f766e;
+	--type: #0f6b64;
 }
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
-	--bg: #0a0a0a;
-	--surface: #141414;
-	--raised: #1d1d1d;
-	--border: #262626;
-	--fg: #fafafa;
-	--muted: #a3a3a3;
-	--faint: #525252;
-	--accent: #009fff;
+	--bg: hsl(237 24% 8%);
+	--surface: hsl(237 20% 12%);
+	--raised: hsl(237 20% 15%);
+	--border: hsl(237 18% 18%);
+	--fg: hsl(237 20% 94%);
+	--muted: hsl(237 12% 66%);
+	--faint: hsl(237 10% 46%);
+	--accent: hsl(342 82% 67%);
 	--success: #07c480;
-	--error: #ff4d5a;
-	--key: #c4b5fd;
+	--error: #ff6b76;
+	--key: hsl(237 75% 80%);
 	--string: #fdba74;
 	--number: #86efac;
 	--keyword: #7dd3fc;
@@ -69,8 +70,8 @@
 		background: var(--bg);
 		color: var(--fg);
 		font-family: var(--font-sans);
-		font-size: 14px;
 		line-height: 1.5;
+		text-rendering: optimizeLegibility;
 		-webkit-font-smoothing: antialiased;
 	}
 
@@ -85,5 +86,9 @@
 	:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--accent) 25%, transparent);
 	}
 }
