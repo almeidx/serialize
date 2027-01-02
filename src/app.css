@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+/* Local fonts sized like ours, so text barely moves when ours replace them. Widths measured on the text of our sites. */
+@font-face {
+	font-family: "Atkinson Next Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-weight: 200 500;
+	size-adjust: 98.5%;
+	ascent-override: 99.9%;
+	descent-override: 32.1%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Atkinson Next Fallback";
+	src: local("Arial Bold"), local("Liberation Sans Bold");
+	font-weight: 600 800;
+	size-adjust: 98.1%;
+	ascent-override: 100.3%;
+	descent-override: 32.2%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Atkinson Mono Fallback";
+	src: local("Courier New"), local("Liberation Mono");
+	size-adjust: 105.3162%;
+	ascent-override: 93.4329%;
+	descent-override: 30.0049%;
+	line-gap-override: 0%;
+}
+
 /* The palette of almeidx.dev: neutrals tinted with navy, one crimson accent. The diff and repl repos have it too. */
 @theme {
 	--color-bg: var(--bg);
@@ -20,8 +50,8 @@
 	--color-keyword: var(--keyword);
 	--color-type: var(--type);
 
-	--font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+	--font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Next Fallback", sans-serif;
+	--font-mono: "Atkinson Hyperlegible Mono Variable", "Atkinson Mono Fallback", monospace;
 }
 
 /* Keep --bg, --surface and --faint opaque: `Editor.svelte` passes them to Monaco, which rejects translucent colors. */
@@ -61,6 +91,15 @@
 	--number: #86efac;
 	--keyword: #7dd3fc;
 	--type: #5eead4;
+}
+
+/* iOS zooms the page into fields with smaller text. Outside the layers, to win over text-sm. */
+@media (pointer: coarse) {
+	input,
+	textarea,
+	select {
+		font-size: 1rem;
+	}
 }
 
 @layer base {
