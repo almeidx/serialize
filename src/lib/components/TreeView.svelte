@@ -188,7 +188,7 @@
 
 		<span class="flex shrink-0 items-center gap-0.5 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
 			<select
-				class="h-5 rounded border border-border bg-bg px-0.5 font-sans text-xs text-muted"
+				class="h-5 rounded border border-border bg-bg px-0.5 font-sans text-xs text-muted pointer-coarse:h-7"
 				aria-label="Type of {keyLabel(node)}"
 				value={node.kind}
 				onchange={(event) =>
