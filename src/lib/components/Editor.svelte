@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import type * as Monaco from "monaco-editor/editor";
+	import { loadMonoFont } from "#lib/fonts.js";
 	import { settings } from "#lib/settings.svelte.js";
 
 	type WorkerFactory = new () => Worker;
@@ -37,6 +38,7 @@
 			import("monaco-editor/languages/features/json/json.worker?worker"),
 			import("monaco-editor/languages/features/json/register"),
 			import("monaco-editor/editor"),
+			loadMonoFont(),
 		]).then(
 			([, editorWorker, jsonWorker, , monaco]) => {
 				const EditorWorker = editorWorker.default as WorkerFactory;

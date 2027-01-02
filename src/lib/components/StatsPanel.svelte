@@ -20,7 +20,7 @@
 		<dd class="font-mono tabular-nums">{stats.maxDepth}</dd>
 	</dl>
 
-	<h2 class="mt-5 mb-1.5 text-xs font-medium text-muted">Types</h2>
+	<h2 class="mt-5 mb-1.5 text-xs font-medium tracking-wider text-muted uppercase">Types</h2>
 	<ul class="space-y-0.5">
 		{#each types as [type, count] (type)}
 			<li class="flex justify-between gap-3 font-mono text-xs">
@@ -31,7 +31,7 @@
 	</ul>
 
 	{#if stats.classes.length > 0}
-		<h2 class="mt-5 mb-1.5 text-xs font-medium text-muted">Classes</h2>
+		<h2 class="mt-5 mb-1.5 text-xs font-medium tracking-wider text-muted uppercase">Classes</h2>
 		<ul class="space-y-0.5">
 			{#each stats.classes as className (className)}
 				<li class="truncate font-mono text-xs text-type" title={className}>{className}</li>

@@ -54,7 +54,7 @@ test("the landing page opens the editor, which keeps its input on the way back",
 	await typeInput(page, 's:5:"Alice";');
 	await expect(page.getByText(/\d+ nodes · depth\s+\d+/)).toBeVisible();
 
-	await page.getByRole("link", { name: "serialize", exact: true }).click();
+	await page.getByRole("link", { name: "Serialize", exact: true }).click();
 	await page.getByRole("link", { name: "Open the editor" }).click();
 	await expect(inputText(page)).toContainText('s:5:"Alice";');
 });

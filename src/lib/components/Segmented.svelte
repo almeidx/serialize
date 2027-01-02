@@ -9,13 +9,13 @@
 	let { label, options, value, onchange }: Props = $props();
 </script>
 
-<div class="flex shrink-0 rounded-lg bg-raised p-0.5 text-xs font-medium" role="radiogroup" aria-label={label}>
+<div class="flex shrink-0 rounded-md bg-raised p-0.5 text-xs font-medium" role="radiogroup" aria-label={label}>
 	{#each options as [option, text] (option)}
 		<button
 			type="button"
 			role="radio"
 			aria-checked={value === option}
-			class="rounded-md px-2.5 py-1 text-muted hover:text-fg aria-checked:bg-bg aria-checked:text-fg aria-checked:shadow-sm"
+			class="rounded px-2.5 py-1 text-muted hover:text-fg aria-checked:bg-bg aria-checked:text-fg aria-checked:shadow-sm"
 			onclick={() => onchange(option)}
 		>
 			{text}
